@@ -1,0 +1,852 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow,noarchive"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Trey Nguyen Social Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400;0,9..144,600;0,9..144,800&family=Archivo:wght@500;800&family=IBM+Plex+Sans:wght@400;600&family=Instrument+Serif&family=Work+Sans:wght@400;600&family=Syne:wght@600;800&family=Manrope:wght@400;600&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* Layout: app shell — sticky header with a live "this week" strip, three hash-routed workspaces (Brand / Create / Schedule) sharing one store.
+   Tokens come from the Trey Nguyen Design system (treynguyen.com): dark-first navy, teal as the only interactive color, Montserrat + one Fraunces italic accent. */
+:root{
+  --bg:#0B1D2E; --surface:#12293F; --sunk:#0F2336; --line:#2E3F4E;
+  --fg:#E8F4F5; --muted:#94A2A9; --faint:#6F7F88; --link:#2EC4B6;
+  --accent:#2EC4B6; --accent-ink:#0B1D2E; --ink:#0B1D2E;
+  --pro:#2EC4B6; --bridge:#5B9FD0; --personal:#FFD166;
+  --ok:#2EC4B6; --warn:#FFD166; --danger:#FF8D86;
+  --f-display:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-acc:"Fraunces", Georgia, serif;
+  --f-mono:"Montserrat", system-ui, sans-serif;
+  --dots:color-mix(in srgb, #E8F4F5 14%, transparent);
+  --r:18px; color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F1F7F9; --surface:#FFFFFF; --sunk:#E6EEF1; --line:#CCD4D8;
+  --fg:#0B1D2E; --muted:#62707B; --faint:#8A98A2; --link:#1F5F8B;
+  --pro:#1FA89B; --bridge:#1F5F8B; --personal:#E8B23A; --danger:#B3261E;
+  --dots:color-mix(in srgb, #0B1D2E 10%, transparent); color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#F1F7F9; --surface:#FFFFFF; --sunk:#E6EEF1; --line:#CCD4D8;
+  --fg:#0B1D2E; --muted:#62707B; --faint:#8A98A2; --link:#1F5F8B;
+  --pro:#1FA89B; --bridge:#1F5F8B; --personal:#E8B23A; --danger:#B3261E;
+  --dots:color-mix(in srgb, #0B1D2E 10%, transparent); color-scheme:light;}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:radial-gradient(var(--dots) 1px,transparent 1.4px);background-size:28px 28px;background-attachment:fixed;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.acc{font-family:var(--f-acc);font-style:italic;font-weight:400;letter-spacing:0;color:var(--link)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--link)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn.danger{color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+label.f{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+input[type=text],input[type=date],input[type=time],select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 11px;font-size:14px;color:var(--fg);font-weight:400}
+textarea{resize:vertical;min-height:80px;line-height:1.5}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;min-width:0}
+.mono{width:36px;height:36px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:15px;letter-spacing:-.02em;flex:none}
+.mark b{font-family:var(--f-display);font-size:17px;font-weight:800;display:block;line-height:1.1}
+.mark small{color:var(--muted);font-size:12px}
+nav.tabs{display:flex;gap:4px;margin-left:auto;background:var(--sunk);padding:4px;border-radius:999px}
+nav.tabs a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px;display:flex;gap:7px;align-items:center}
+nav.tabs a .n{font-family:var(--f-mono);font-size:11px;opacity:.7}
+nav.tabs a[aria-current=page]{background:var(--fg);color:var(--bg)}
+.weekstrip{display:flex;gap:18px;align-items:center;padding-block:8px 12px;overflow-x:auto;font-size:13px}
+.weekstrip .kpi{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.weekstrip .kpi strong{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.balance{display:flex;height:8px;width:120px;border-radius:99px;overflow:hidden;background:var(--sunk);flex:none}
+.balance i{display:block;height:100%}
+.nextup{display:flex;gap:8px;align-items:center;min-width:0;white-space:nowrap}
+.syncdot{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block}
+.syncdot.on{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+
+main{padding-block:28px 64px}
+section.view[hidden]{display:none}
+.viewhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.viewhead p{max-width:62ch;margin-top:6px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.stack{display:grid;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%}
+.chip.ex{background:transparent;border:1px dashed var(--faint)}
+
+/* BRAND */
+.showcase{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.showcase{grid-template-columns:1fr}}
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles3 .tile{border-radius:14px}
+@media (max-width:560px){.tiles3{grid-template-columns:1fr 1fr}.tiles3>:nth-child(3){display:none}}
+.profiles{display:grid}
+.prof{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.prof:first-child{border-top:0}
+.prof b{font-weight:700}
+.prof span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof a{color:var(--link);text-decoration:none;font-weight:600;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.prof a:hover{border-color:var(--link)}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.dir{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0}
+.dir:hover{border-color:var(--muted)}
+.dir[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.dir .body{padding:14px 16px 16px;display:grid;gap:10px}
+.dir .swatches{display:flex;height:22px;border-radius:6px;overflow:hidden}
+.dir .swatches i{flex:1}
+.dir .meta{font-size:13px;color:var(--muted)}
+.dir .pick{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dir[aria-pressed=true] .pick{color:var(--link)}
+.dir .from{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0B1D2E;background:#2EC4B6;border-radius:999px;padding:2px 9px;justify-self:start}
+.tile{aspect-ratio:1/1;max-width:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:8%}
+.tile .t-top{display:flex;justify-content:space-between;align-items:center;font-size:clamp(9px,2.6cqw,12px)}
+.tile .t-head{font-size:clamp(18px,8.4cqw,34px);line-height:1.02;letter-spacing:-.01em}
+.tile .t-foot{display:flex;justify-content:space-between;align-items:end;font-size:clamp(9px,2.6cqw,12px)}
+.tilebox{container-type:inline-size}
+.tile .t-mono{width:2.4em;height:2.4em;display:grid;place-items:center;font-weight:800;border-radius:.6em;letter-spacing:-.04em}
+.kit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media (max-width:860px){.kit{grid-template-columns:1fr}}
+.spec{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;font-size:14px}
+.spec dt{color:var(--muted);font-weight:600}
+.spec dd{margin:0}
+.swrow{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:grid;gap:4px;font-size:11px;font-family:var(--f-mono);cursor:pointer;background:none;border:0;padding:0;text-align:left;color:var(--muted)}
+.sw i{display:block;width:64px;height:44px;border-radius:6px;border:1px solid var(--line)}
+.bios{display:grid;gap:12px}
+.bio{display:grid;gap:4px}
+.bio .bh{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.count.over{color:var(--danger)}
+.pillars{display:grid;gap:8px}
+.pillar{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.pillar:first-child{border-top:0}
+.pillar .dot{width:10px;height:10px;border-radius:50%;margin-top:5px}
+.pillar b{font-weight:700}
+.pillar p{font-size:13px;color:var(--muted)}
+ul.clean{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+
+/* CREATE */
+.create{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.create{grid-template-columns:1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.seg button:hover{border-color:var(--link)}
+.slider{display:grid;gap:6px}
+.slider input{width:100%;accent-color:var(--accent)}
+.slider .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.out{display:grid;gap:16px}
+.out-head{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:560px){.out-head{grid-template-columns:1fr}.out-head .tilebox{max-width:240px}}
+.caption{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.caption .ch{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--sunk);font-weight:600;font-size:13px;gap:8px}
+.caption textarea{border:0;border-radius:0;min-height:150px}
+.frames{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.idea{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px;background:var(--surface);align-content:start}
+.idea p{font-size:13px;color:var(--muted)}
+.thinking{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{font-size:13px;color:var(--muted);background:var(--sunk);border-radius:8px;padding:10px 12px}
+
+/* SCHEDULE */
+.sched{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media (max-width:980px){.sched{grid-template-columns:1fr}}
+.calhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.calhead h3{font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .dow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--sunk)}
+.day{min-height:104px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px;background:var(--surface);cursor:pointer;min-width:0}
+.day.off{background:var(--bg)}
+.day.off .dn{opacity:.45}
+.day .dn{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.day.today .dn{background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:999px;padding:0 6px;align-self:flex-start}
+.pc{display:flex;gap:5px;align-items:center;font-size:12px;padding:3px 6px;border-radius:5px;background:var(--sunk);border-left:3px solid var(--pro);cursor:pointer;min-width:0;text-align:left;border-top:0;border-right:0;border-bottom:0;width:100%}
+.pc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pc .tm{font-family:var(--f-mono);font-size:10px;color:var(--muted);flex:none}
+.pc.posted{opacity:.55}
+.pc.posted span{text-decoration:line-through}
+@media (max-width:640px){
+  .cal{display:none}
+  .agenda{display:grid!important}
+}
+.agenda{display:none;gap:10px}
+.agenda .ad{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.agenda .ad h4{margin:0;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:500}
+.side{display:grid;gap:16px}
+.cad{display:grid;gap:0;font-size:13px}
+.cad div{display:grid;grid-template-columns:42px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.cad div:first-child{border-top:0}
+.cad b{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:flex;gap:5px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.meter{display:grid;gap:6px}
+.meter .bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--sunk)}
+.meter .bar i{height:100%}
+.meter .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 70%,#000a);backdrop-filter:blur(8px);z-index:20;display:grid;place-items:center;padding:16px}
+.scrim[hidden]{display:none!important}
+.modal{background:var(--surface);border-radius:24px;box-shadow:0 40px 100px rgba(0,0,0,.5);width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:22px;display:grid;gap:14px;border:1px solid var(--line)}
+.modal .mh{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="mark"><div class="mono" id="hdrMono">TN</div><div><b>Social Studio</b><small id="hdrDir">Trey Nguyen Design</small></div></div>
+      <nav class="tabs" aria-label="Workspaces">
+        <a href="#brand" data-v="brand"><span class="n">01</span>Brand</a>
+        <a href="#create" data-v="create"><span class="n">02</span>Create</a>
+        <a href="#schedule" data-v="schedule"><span class="n">03</span>Schedule</a>
+      </nav>
+    </div>
+    <div class="weekstrip" aria-label="This week">
+      <span class="eyebrow">This week</span>
+      <span class="kpi"><strong id="kWeek">0/5</strong><span class="muted">posts planned</span></span>
+      <span class="kpi"><span class="balance" id="kBal"></span><span class="muted" id="kBalTxt">no posts yet</span></span>
+      <span class="nextup muted" id="kNext"></span>
+      <span class="kpi" style="margin-left:auto"><span class="syncdot" id="syncDot"></span><span class="muted" id="syncTxt">Connecting…</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- BRAND -->
+<section class="view" id="v-brand">
+  <div class="viewhead">
+    <div><span class="eyebrow">Step 1 · Identity</span><h2>One look, one voice, <span class="acc">everywhere</span></h2>
+    <p>Your social presence uses the same system as treynguyen.com, so a visitor who goes from a post to your site sees one brand. These colors, fonts and voice rules drive every caption and preview in the studio.</p></div>
+  </div>
+  <div class="showcase"><div class="tiles3" id="tiles3"></div><div class="panel stack"><div class="row" style="justify-content:space-between"><h3>Your profiles</h3><span class="muted" style="font-size:13px">5 platforms</span></div><div class="profiles" id="profiles"></div></div></div>
+
+  <div class="kit" style="margin-top:24px">
+    <div class="panel stack">
+      <div class="row" style="justify-content:space-between"><h3 id="kitName">Brand kit</h3><span class="chip" id="kitMix"></span></div>
+      <dl class="spec" id="kitSpec"></dl>
+      <div><div class="eyebrow" style="margin-bottom:8px">Palette · tap to copy hex</div><div class="swrow" id="kitSw"></div></div>
+      <div class="grid2" style="gap:14px">
+        <div><div class="eyebrow" style="margin-bottom:6px">Sounds like</div><ul class="clean" id="kitSay"></ul></div>
+        <div><div class="eyebrow" style="margin-bottom:6px">Steer clear of</div><ul class="clean" id="kitAvoid"></ul></div>
+      </div>
+      <div><div class="eyebrow" style="margin-bottom:6px">Consistency checklist</div>
+        <ul class="clean">
+          <li>Same headshot on every profile, on your brand background color.</li>
+          <li>Write your handles exactly as they are: @treynguyendsgn on Instagram and TikTok, @TreyNguyenDSGN on X, @treynguyendesign on YouTube.</li>
+          <li>Put your dot.card (dot.cards/treynguyendsgn) in the link field of every profile. Lead it with Portfolio and Book a call, then your personal links.</li>
+          <li>Pin one work post and one "about me" post on each profile.</li>
+          <li>Every graphic carries the TN monogram in the same corner.</li>
+        </ul></div>
+    </div>
+    <div class="stack">
+      <div class="panel stack">
+        <div class="row" style="justify-content:space-between"><h3>Hashtags</h3></div>
+        <label class="f">Signature hashtag<input type="text" id="bTagBrand"></label>
+        <label class="f">Work hashtags<input type="text" id="bTagPro"></label>
+        <label class="f">Personal hashtags<input type="text" id="bTagPers"></label>
+      </div>
+      <div class="panel stack">
+        <div class="row" style="justify-content:space-between"><h3>Bios</h3><button class="btn small" id="bioGen">Write bios with Claude</button></div>
+        <p class="muted" style="font-size:13px">Same core line everywhere, trimmed to each platform's limit.</p>
+        <div class="bios" id="bios"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Content pillars</h3><span class="muted" style="font-size:13px">How work and life share one feed</span></div>
+    <div class="grid2" style="gap:0 28px"><div class="pillars" id="pillA"></div><div class="pillars" id="pillB"></div></div>
+  </div>
+</section>
+
+<!-- CREATE -->
+<section class="view" id="v-create" hidden>
+  <div class="viewhead">
+    <div><span class="eyebrow">Step 2 · Content</span><h2>From idea to caption in a <span class="acc">minute</span></h2>
+    <p>Pick a pillar, a format and the platforms. Claude writes in your brand voice and adapts the post for each platform. Save it as a draft or drop it straight onto the calendar.</p></div>
+    <button class="btn" id="ideaBtn">Give me 6 ideas</button>
+  </div>
+  <div id="ideasWrap" hidden style="margin-bottom:20px">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Ideas</h3><button class="btn ghost small" id="ideasClose">Hide</button></div>
+    <div class="ideas" id="ideas"></div>
+  </div>
+  <div class="create">
+    <div class="panel stack">
+      <div class="f" style="display:grid;gap:6px"><span class="eyebrow">Pillar</span><div class="seg" id="gPillar"></div></div>
+      <div class="f" style="display:grid;gap:6px"><span class="eyebrow">Format</span><div class="seg" id="gFormat"></div></div>
+      <div class="f" style="display:grid;gap:6px"><span class="eyebrow">Platforms</span><div class="seg" id="gPlat"></div></div>
+      <div class="slider"><span class="eyebrow">Work ↔ personal blend</span><input type="range" id="gBlend" min="0" max="100" step="10" value="30" aria-label="Personal blend"><div class="ends"><span>All business</span><span id="gBlendTxt">30% personal</span><span>All me</span></div></div>
+      <label class="f">What's it about?<textarea id="gTopic" placeholder="e.g. Rebranded a local coffee roaster, went from clip-art bean to a hand-drawn wordmark. Client loved the packaging mockups."></textarea></label>
+      <div class="row"><button class="btn primary" id="genBtn">Generate post</button><button class="btn" id="genStop" hidden>Stop</button></div>
+      <p class="muted" style="font-size:12px" id="genNote"></p>
+    </div>
+    <div class="panel" id="outPanel">
+      <div class="empty" id="outEmpty">Your post appears here: a hook, a caption for each platform, a visual plan, hashtags and alt text.</div>
+      <div class="thinking" id="outThinking" hidden><span class="spinner"></span><span>Writing in your voice…</span></div>
+      <div class="out" id="out" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="view" id="v-schedule" hidden>
+  <div class="viewhead">
+    <div><span class="eyebrow">Step 3 · Calendar</span><h2>A steady rhythm you can <span class="acc">keep</span></h2>
+    <p>Five posts a week, mixed between work and life. Tap a day to add a post, or fill the week from your cadence and then write each slot in Create.</p></div>
+    <div class="row"><button class="btn" id="fillWeek">Fill next week from cadence</button><button class="btn primary" id="addPost">New post</button></div>
+  </div>
+  <div class="sched">
+    <div class="panel">
+      <div class="calhead">
+        <div class="row"><button class="btn small" id="calPrev" aria-label="Previous month">←</button><h3 id="calTitle"></h3><button class="btn small" id="calNext" aria-label="Next month">→</button><button class="btn ghost small" id="calToday">Today</button></div>
+        <select id="calFilter" style="width:auto"><option value="">All platforms</option></select>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="agenda" id="agenda"></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:var(--pro)"></i>Work</span><span><i style="background:var(--bridge)"></i>Bridge</span><span><i style="background:var(--personal)"></i>Personal</span><span class="muted">Faded = posted</span></div>
+    </div>
+    <div class="side">
+      <div class="panel stack">
+        <h3>This month's balance</h3>
+        <div class="meter"><div class="bar" id="mBar"></div><div class="lbl" id="mLbl"></div></div>
+        <p class="muted" style="font-size:13px" id="mHint"></p>
+      </div>
+      <div class="panel stack">
+        <h3>Weekly cadence</h3>
+        <div class="cad" id="cadence"></div>
+        <p class="muted" style="font-size:12px">Times are a starting point. After a month, move slots to when your own insights show the most engagement.</p>
+      </div>
+      <div class="panel stack">
+        <h3>Status</h3>
+        <div class="stack" id="statusList" style="gap:8px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mh"><div><span class="eyebrow" id="mEyebrow">Post</span><h3 id="mTitle">Edit post</h3></div><button class="btn ghost small" id="mClose" aria-label="Close">✕</button></div>
+    <label class="f">Title<input type="text" id="pTitle"></label>
+    <div class="mgrid">
+      <label class="f">Date<input type="date" id="pDate"></label>
+      <label class="f">Time<input type="time" id="pTime"></label>
+      <label class="f">Status<select id="pStatus"></select></label>
+      <label class="f">Pillar<select id="pPillar"></select></label>
+    </div>
+    <div class="f" style="display:grid;gap:6px"><span>Platforms</span><div class="seg" id="pPlat"></div></div>
+    <label class="f">Format<select id="pFormat"></select></label>
+    <label class="f">Caption<textarea id="pCaption" style="min-height:140px"></textarea></label>
+    <label class="f">Visual notes<textarea id="pVisual" style="min-height:70px"></textarea></label>
+    <div class="row" style="justify-content:space-between">
+      <div class="row"><button class="btn danger small" id="pDel">Delete</button><span id="pDelConfirm" hidden class="row"><span class="muted" style="font-size:13px">Delete this post?</span><button class="btn danger small" id="pDelYes">Yes, delete</button><button class="btn small" id="pDelNo">Keep</button></span></div>
+      <div class="row"><button class="btn small" id="pToCreate">Write it in Create</button><button class="btn small" id="pCopy">Copy caption</button><button class="btn primary" id="pSave">Save</button></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- reference data ---------- */
+const DIRS = [
+ {id:"site",name:"treynguyen.com",from:true,tag:"Dark-first, cool blue and teal, one loud name",
+  pal:[["Navy","#0B1D2E"],["Surface","#12293F"],["Blue","#1F5F8B"],["Teal","#2EC4B6"],["Yellow","#FFD166"],["Mist","#E8F4F5"]],
+  fg:"#E8F4F5",bg:"#0B1D2E",ac:"#2EC4B6",acInk:"#0B1D2E",ac2:"#FFD166",display:"Montserrat",dw:800,body:"Montserrat",accFont:"Fraunces",dots:true,
+  voice:"Plain, short sentences in the first person. Says what is true.",mix:"60% work · 40% life",
+  say:["\"Currently available for work.\"","CTAs are verbs: View work, Book a call, Visit the site","One Fraunces italic word for a human touch"],
+  avoid:["Exclamation marks and emoji","Invented numbers, roles or quotes","Yellow more than once per graphic"],
+  photo:"Headshot on Navy, with the TN monogram (Teal square, Navy letters) as the backup avatar",
+  mark:"TN monogram: Navy letters on a Teal rounded square, top-left of every graphic",
+  core:"Product designer in Texas. I design and build websites people actually use."}
+];
+const PILLARS = [
+ {id:"process",name:"Work & Process",mode:"pro",desc:"Case studies, before/after, sketches to final."},
+ {id:"tips",name:"Design Tips",mode:"pro",desc:"Quick lessons a small-business owner can use today."},
+ {id:"wins",name:"Client Wins",mode:"pro",desc:"Launches, testimonials, results. Social proof that books calls."},
+ {id:"desk",name:"Behind the Desk",mode:"bridge",desc:"Workspace, tools, routines, a day in the life."},
+ {id:"lessons",name:"Freelance Lessons",mode:"bridge",desc:"Pricing, mistakes, opinions. Personal but useful."},
+ {id:"life",name:"Life & Influences",mode:"personal",desc:"Hobbies, food, travel, music, people. Who you are off the clock."}
+];
+const PLATS = [
+ {id:"Instagram",handle:"@treynguyendsgn",url:"https://www.instagram.com/treynguyendsgn/",bio:150,bioLabel:"Bio"},
+ {id:"LinkedIn",handle:"in/trey-nguyen",url:"https://www.linkedin.com/in/trey-nguyen/",bio:220,bioLabel:"Headline"},
+ {id:"TikTok",handle:"@treynguyendsgn",url:"https://www.tiktok.com/@treynguyendsgn",bio:80,bioLabel:"Bio"},
+ {id:"X",handle:"@TreyNguyenDSGN",url:"https://x.com/TreyNguyenDSGN",bio:160,bioLabel:"Bio"},
+ {id:"YouTube",handle:"@treynguyendesign",url:"https://www.youtube.com/@treynguyendesign",bio:1000,bioLabel:"Channel description"}
+];
+const FORMATS = ["Carousel","Reel / short video","Single image","Text post","Story","YouTube video"];
+const STATUSES = [["idea","Idea"],["draft","Drafted"],["ready","Ready to post"],["posted","Posted"]];
+const CADENCE = [
+ {dow:1,label:"Mon",pillar:"tips",plat:["LinkedIn","X"],fmt:"Text post",time:"08:30"},
+ {dow:2,label:"Tue",pillar:"process",plat:["Instagram"],fmt:"Carousel",time:"12:00"},
+ {dow:3,label:"Wed",pillar:"desk",plat:["TikTok","Instagram","YouTube"],fmt:"Reel / short video",time:"18:00"},
+ {dow:4,label:"Thu",pillar:"wins",plat:["LinkedIn","X"],fmt:"Single image",time:"08:30"},
+ {dow:5,label:"Fri",pillar:"life",plat:["Instagram","X"],fmt:"Single image",time:"17:00"}
+];
+const modeColor = m => m==="personal" ? "var(--personal)" : m==="bridge" ? "var(--bridge)" : "var(--pro)";
+const pillarById = id => PILLARS.find(p=>p.id===id) || PILLARS[0];
+
+/* ---------- state ---------- */
+const DEFAULT_BRAND = {direction:"site",tagBrand:"#TreyNguyenDesign",
+  tagPro:"#graphicdesign #branding #logodesign #webdesign #freelancedesigner #designprocess",
+  tagPers:"#designerlife #creativelife #behindthescenes",bios:{}};
+const S = {brand:{...DEFAULT_BRAND}, posts:new Map(), view:"brand", calMonth:null, filter:"", gen:{pillar:"process",format:"Carousel",plats:["Instagram","LinkedIn"]}, last:null};
+let db=null, sample=null, useLocal=false;
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseIso = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const today = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const weekStart = d => { const x=new Date(d); const k=(x.getDay()+6)%7; x.setDate(x.getDate()-k); x.setHours(0,0,0,0); return x; };
+const fmtDay = s => parseIso(s).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+const fmtTime = t => { if(!t) return ""; const [h,m]=t.split(":").map(Number); const ap=h>=12?"p":"a"; return `${((h+11)%12)+1}${m?":"+pad(m):""}${ap}`; };
+
+/* ---------- storage ---------- */
+const LKEY="tn-social-studio-v1";
+function localLoad(){ try{ const j=JSON.parse(localStorage.getItem(LKEY)||"null"); if(j){ S.brand={...DEFAULT_BRAND,...j.brand}; S.posts=new Map((j.posts||[]).map(p=>[p.id,p])); } }catch(e){} }
+function localSave(){ try{ localStorage.setItem(LKEY,JSON.stringify({brand:S.brand,posts:[...S.posts.values()]})); }catch(e){} }
+let brandTimer=null, brandWriting=Promise.resolve();
+function saveBrand(){
+  renderChrome();
+  if(useLocal||!db){ localSave(); return; }
+  clearTimeout(brandTimer);
+  brandTimer=setTimeout(()=>{ const body=JSON.parse(JSON.stringify(S.brand)); brandWriting=brandWriting.then(()=>db.doc("studio/brand").set(body)).catch(()=>toast("Couldn't save brand settings. Check your connection.")); },600);
+}
+async function savePost(p){
+  p.updatedAt=Date.now();
+  S.posts.set(p.id,p); renderAll();
+  if(useLocal||!db){ localSave(); return; }
+  try{ const {id,...body}=p; await db.collection("posts").doc(id).set(body); }
+  catch(e){ toast(e && e.code==="permission_denied" ? "You can view this studio but not edit it." : "Couldn't save that post. Try again."); }
+}
+async function deletePost(id){
+  S.posts.delete(id); renderAll();
+  if(useLocal||!db){ localSave(); return; }
+  try{ await db.collection("posts").doc(id).delete(); }catch(e){ toast("Couldn't delete that post."); }
+}
+const newId = () => "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- toast & copy ---------- */
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,2400); }
+async function copy(text, fallbackEl){
+  try{ await navigator.clipboard.writeText(text); toast("Copied"); }
+  catch(e){ if(fallbackEl && fallbackEl.select){ fallbackEl.focus(); fallbackEl.select(); toast("Selected. Press Ctrl/Cmd+C to copy"); } else toast("Copy isn't available here"); }
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h=(location.hash||"").slice(1);
+  S.view=["brand","create","schedule"].includes(h)?h:"brand";
+  for(const v of ["brand","create","schedule"]) $("#v-"+v).hidden = v!==S.view;
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.v===S.view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- brand rendering ---------- */
+const dir = () => DIRS.find(d=>d.id===S.brand.direction) || DIRS[0];
+function tileHTML(d, head, sub){
+  const handle="@treynguyendsgn";
+  let headHTML=esc(head);
+  if(d.accFont){ const w=String(head).trim().split(/\s+/); if(w.length>2){ const last=w.pop(); headHTML=`${esc(w.join(" "))} <span style="font-family:'${d.accFont}',Georgia,serif;font-style:italic;font-weight:400;color:${d.ac}">${esc(last)}</span>`; } }
+  const bgImg=d.dots?`background-image:radial-gradient(rgba(232,244,245,.16) 1px,transparent 1.4px);background-size:6% 6%;`:"";
+  return `<div class="tilebox"><div class="tile" style="background-color:${d.bg};${bgImg}color:${d.fg};font-family:'${d.body}',system-ui,sans-serif">
+    <div class="t-top"><span class="t-mono" style="background:${d.ac};color:${d.acInk||d.bg};font-family:'${d.display}',serif">TN</span><span style="opacity:.7">${esc(sub||"Design Tips")}</span></div>
+    <div class="t-head" style="font-family:'${d.display}',serif;font-weight:${d.dw};${d.id==="site"?"letter-spacing:-.03em;":""}">${headHTML}</div>
+    <div class="t-foot"><span>${handle}</span><span style="display:inline-block;width:2.2em;height:.5em;background:${d.ac2};border-radius:2px"></span></div>
+  </div></div>`;
+}
+function renderDirs(){
+  const d=dir();
+  $("#tiles3").innerHTML=[["Websites people actually use","Work & Process"],["3 fixes for a logo that feels off","Design Tips"],["Off the clock this weekend","Life & Influences"]].map(([h,sub])=>tileHTML(d,h,sub)).join("");
+  $("#profiles").innerHTML=PLATS.map(p=>`<div class="prof"><b>${p.id}</b><span>${esc(p.handle)}</span><a href="${p.url}" target="_blank" rel="noopener">Open</a></div>`).join("")+`<div class="prof"><b>Link in bio</b><span>dot.cards/treynguyendsgn</span><a href="https://dot.cards/treynguyendsgn" target="_blank" rel="noopener">Open</a></div>`;
+}
+function renderKit(){
+  const d=dir();
+  $("#kitName").textContent="Brand kit";
+  $("#kitMix").textContent=d.mix;
+  $("#kitSpec").innerHTML=`<dt>Headlines</dt><dd style="font-family:'${d.display}',serif;font-weight:${d.dw};font-size:20px">${d.display}</dd>
+   <dt>Body text</dt><dd style="font-family:'${d.body}',sans-serif">${d.body}</dd>
+   <dt>Voice</dt><dd>${d.voice}</dd>
+   <dt>Core line</dt><dd>${esc(d.core)}</dd>
+   ${d.accFont?`<dt>Accent</dt><dd><span style="font-family:'${d.accFont}',serif;font-style:italic;font-size:18px">${d.accFont} italic</span>, one word per headline</dd>`:""}
+   <dt>Profile photo</dt><dd>${d.photo||`Headshot on ${d.pal[d.id==="night"?0:1][0]} background, TN monogram as the backup avatar`}</dd>
+   <dt>Post corner mark</dt><dd>${d.mark||`TN in ${d.pal[2][0]}, top-left of every graphic`}</dd>`;
+  $("#kitSw").innerHTML=d.pal.map(p=>`<button class="sw" data-hex="${p[1]}"><i style="background:${p[1]}"></i>${p[0]}<br>${p[1]}</button>`).join("");
+  $("#kitSay").innerHTML=d.say.map(s=>`<li>${esc(s)}</li>`).join("");
+  $("#kitAvoid").innerHTML=d.avoid.map(s=>`<li>${esc(s)}</li>`).join("");
+  $("#bTagBrand").value=S.brand.tagBrand||""; $("#bTagPro").value=S.brand.tagPro||""; $("#bTagPers").value=S.brand.tagPers||"";
+  renderBios();
+  const half=Math.ceil(PILLARS.length/2);
+  const pill=p=>`<div class="pillar"><span class="dot" style="background:${modeColor(p.mode)}"></span><div><b>${p.name}</b><p>${p.desc}</p></div><span class="chip">${p.mode==="pro"?"Work":p.mode==="bridge"?"Bridge":"Personal"}</span></div>`;
+  $("#pillA").innerHTML=PILLARS.slice(0,half).map(pill).join(""); $("#pillB").innerHTML=PILLARS.slice(half).map(pill).join("");
+}
+function defaultBio(p){
+  const d=dir(); const core=d.core;
+  if(p.id==="LinkedIn") return "Product Designer & Full Stack Developer · I design and build websites people actually use · Trey Nguyen Design";
+  if(p.id==="TikTok") return "Product designer. Websites people actually use.";
+  if(p.id==="YouTube") return core+" Process videos, timelapses and walkthroughs of real client projects. Portfolio: treynguyen.com. All links: dot.cards/treynguyendsgn";
+  if(core.length<=p.bio) return core;
+  return core.slice(0,p.bio-1).replace(/\s+\S*$/,"")+"…";
+}
+function renderBios(){
+  $("#bios").innerHTML=PLATS.map(p=>{ const v=S.brand.bios?.[p.id] ?? defaultBio(p);
+    return `<div class="bio"><div class="bh"><span>${p.id} <span class="muted" style="font-weight:400">${p.bioLabel}</span></span><span class="row" style="gap:8px"><span class="count ${v.length>p.bio?"over":""}" data-for="${p.id}">${v.length}/${p.bio}</span><button class="btn ghost small" data-copybio="${p.id}">Copy</button></span></div>
+    <textarea id="bio-${p.id}" data-bio="${p.id}" style="min-height:${p.bio>200?90:58}px">${esc(v)}</textarea></div>`; }).join("");
+}
+
+/* ---------- header / chrome ---------- */
+function renderChrome(){
+  const d=dir();
+  const rs=document.documentElement.style;
+  if(d.id==="site"){ rs.removeProperty("--accent"); rs.removeProperty("--accent-ink"); }
+  else { rs.setProperty("--accent", d.id==="neighbor"?"#6F8F72":d.id==="sketch"?"#3B6EA8":d.ac); rs.setProperty("--accent-ink", d.id==="night"?"#12142B":"#FFFFFF"); }
+  $("#hdrDir").textContent="Trey Nguyen Design · treynguyen.com";
+  const ws=weekStart(today()), we=addDays(ws,6);
+  const week=[...S.posts.values()].filter(p=>p.date && parseIso(p.date)>=ws && parseIso(p.date)<=we);
+  $("#kWeek").textContent=`${week.length}/5`;
+  const c={pro:0,bridge:0,personal:0}; week.forEach(p=>c[pillarById(p.pillar).mode]++);
+  const n=week.length||1;
+  $("#kBal").innerHTML=week.length?["pro","bridge","personal"].map(m=>`<i style="width:${c[m]/n*100}%;background:${modeColor(m)}"></i>`).join(""):"";
+  $("#kBalTxt").textContent=week.length?`${Math.round((c.pro)/n*100)}% work · ${Math.round(c.personal/n*100)}% life`:"no posts yet";
+  const now=new Date(); const nowKey=iso(now)+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  const next=[...S.posts.values()].filter(p=>p.date && p.status!=="posted" && (p.date+" "+(p.time||"23:59"))>=nowKey).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")))[0];
+  $("#kNext").innerHTML=next?`Next: <b style="color:var(--fg);overflow:hidden;text-overflow:ellipsis;max-width:260px;display:inline-block;vertical-align:bottom">${esc(next.title)}</b> · ${fmtDay(next.date)} ${fmtTime(next.time)}`:"Nothing scheduled yet";
+}
+
+/* ---------- create ---------- */
+function renderGenControls(){
+  $("#gPillar").innerHTML=PILLARS.map(p=>`<button data-v="${p.id}" aria-pressed="${S.gen.pillar===p.id}"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${modeColor(p.mode)};margin-right:5px"></span>${p.name}</button>`).join("");
+  $("#gFormat").innerHTML=FORMATS.map(f=>`<button data-v="${f}" aria-pressed="${S.gen.format===f}">${f}</button>`).join("");
+  $("#gPlat").innerHTML=PLATS.map(p=>`<button data-v="${p.id}" aria-pressed="${S.gen.plats.includes(p.id)}">${p.id}</button>`).join("");
+}
+function brandBrief(){
+  const d=dir();
+  return `Brand: "Trey Nguyen Design", a freelance brand & web designer (logos, identities, websites, mostly for small businesses). One social account per platform blends professional work and personal life.
+Visual direction: ${d.name} (${d.tag})${d.from?", matching his portfolio site treynguyen.com":""}. Colors: ${d.pal.map(p=>p[0]+" "+p[1]).join(", ")}. Fonts: ${d.display} headlines, ${d.body} body${d.accFont?", plus one "+d.accFont+" italic accent word per headline":""}.
+Voice: ${d.voice}. Sounds like: ${d.say.join(" | ")}. Avoid: ${d.avoid.join(" | ")}.
+Profiles (the only platforms he uses): ${PLATS.map(p=>p.id+" "+p.handle).join(", ")}. Website: treynguyen.com. Link in bio on every profile: dot.cards/treynguyendsgn (a digital business card linking to his portfolio, contact and socials), so "link in bio" CTAs point there. Signature hashtag: ${S.brand.tagBrand}. Work hashtags: ${S.brand.tagPro}. Personal hashtags: ${S.brand.tagPers}.`;
+}
+const PLAT_RULES = {Instagram:"hook in first line, short paragraphs, CTA, 5-8 hashtags at the end",LinkedIn:"professional but human, line breaks, lesson-driven, max 3 hashtags, end with a question",TikTok:"under 150 characters, punchy, 3-4 hashtags",X:"under 270 characters, one idea, 0-1 hashtag",YouTube:"first line is a video title under 70 characters, then a blank line and a 2-3 sentence description, a link to treynguyen.com and 3 hashtags; for a Short, one line plus 2 hashtags"};
+
+let genCtl=null;
+async function generate(){
+  const topic=$("#gTopic").value.trim();
+  const p=pillarById(S.gen.pillar), plats=S.gen.plats.length?S.gen.plats:["Instagram"], blend=+$("#gBlend").value;
+  $("#outEmpty").hidden=true; $("#out").hidden=true; $("#outThinking").hidden=false;
+  $("#genBtn").disabled=true;
+  let result=null;
+  if(sample){
+    genCtl=new AbortController(); $("#genStop").hidden=false;
+    const prompt=`${brandBrief()}
+
+Write ONE social post.
+Pillar: ${p.name} (${p.desc}). Format: ${S.gen.format}. Platforms: ${plats.join(", ")}.
+Blend: ${blend}% personal / ${100-blend}% professional.
+Topic and notes from Trey: ${topic||"(none given; choose a strong, specific topic that fits the pillar)"}
+Platform rules: ${plats.map(x=>x+": "+PLAT_RULES[x]).join("; ")}.
+Do not invent client names, numbers, or results Trey didn't give; use [brackets] for details he should fill in.
+
+Return only JSON with this shape:
+{"title": "short internal title, max 8 words",
+ "hook": "the opening line / on-image headline, max 10 words",
+ "captions": {${plats.map(x=>`"${x}": "full caption with line breaks as \\n"`).join(", ")}},
+ "visual": ["frame or shot 1", "frame 2", "..."] (3-8 items describing slides/shots using the brand colors and fonts),
+ "hashtags": ["#tag", ...],
+ "altText": "accessible description of the visual",
+ "bestTime": "short suggestion"}`;
+    try{ result=await sample.json(prompt,{signal:genCtl.signal,modelTier:"default"}); }
+    catch(e){
+      $("#genStop").hidden=true;
+      if(e && e.code==="cancelled"){ $("#outThinking").hidden=true; $("#genBtn").disabled=false; $("#outEmpty").hidden=false; return; }
+      if(e && (e.code==="not_granted")){ sample=null; $("#genNote").textContent="Claude access was declined, so posts now come from built-in templates. Reload the page to allow it again."; }
+      else toast("Claude couldn't finish that one, so here's a template version.");
+      result=null;
+    }
+    $("#genStop").hidden=true;
+  }
+  if(!result || !result.captions) result=offlineGenerate(topic,p,plats,blend);
+  result.pillar=p.id; result.format=S.gen.format; result.plats=plats;
+  S.last=result;
+  $("#outThinking").hidden=true; $("#genBtn").disabled=false;
+  renderOutput();
+}
+const HOOKS={process:["From sketch to final in {n} steps","What this rebrand looked like before I touched it","The version the client almost picked"],tips:["{n} fixes for a logo that feels off","Stop doing this on your website","The 5-second test every brand should pass"],wins:["We launched. Here's what changed","Client said it better than I could","A small business, a big glow-up"],desk:["What a real design day looks like","Tools I open every single morning","My desk, honestly"],lessons:["The pricing mistake I made for a year","What freelancing taught me this month","Say no to this kind of project"],life:["What I do when I'm not designing","Where my best ideas actually come from","Off the clock this weekend"]};
+function offlineGenerate(topic,p,plats,blend){
+  const hooks=HOOKS[p.id]; const hook=hooks[Math.floor(Math.random()*hooks.length)].replace("{n}",3);
+  const about=topic||`[what this post is about: the project, tip, or moment]`;
+  const tags=[S.brand.tagBrand, ...((blend>=50?S.brand.tagPers:S.brand.tagPro)||"").split(/\s+/)].filter(Boolean);
+  const cta={pro:"Need a brand that works this hard? Link in bio.",bridge:"Curious how you handle this. Tell me below.",personal:"What did your weekend look like?"}[p.mode];
+  const caps={};
+  plats.forEach(x=>{
+    if(x==="LinkedIn") caps[x]=`${hook}.\n\n${about}\n\nWhat I took away:\n→ [lesson one]\n→ [lesson two]\n\n${p.mode==="personal"?"How do you recharge?":"Have you run into this with your brand?"}\n\n${tags.slice(0,3).join(" ")}`;
+    else if(x==="TikTok") caps[x]=`${hook} ${tags.slice(0,4).join(" ")}`.slice(0,150);
+    else if(x==="X") caps[x]=`${hook}. ${about}`.slice(0,270);
+    else if(x==="YouTube") caps[x]=`${hook}\n\n${about}\n\nMore work: treynguyen.com\n\n${tags.slice(0,3).join(" ")}`;
+    else caps[x]=`${hook}\n\n${about}\n\n${cta}\n\n${tags.slice(0,8).join(" ")}`;
+  });
+  return {title:hook,hook,captions:caps,visual:[`Cover: "${hook}" in ${dir().display}, TN mark top-left`,`Context: the problem or moment`,`Middle: the work, process, or story`,`Close: result + @treynguyendsgn`],hashtags:tags,altText:`[Describe the image: ${about}]`,bestTime:"See the weekly cadence on the Schedule tab",offline:true};
+}
+function renderOutput(){
+  const r=S.last; if(!r){ return; }
+  const d=dir(); const p=pillarById(r.pillar);
+  $("#out").hidden=false;
+  const nextSlot=suggestSlot(r.pillar);
+  $("#out").innerHTML=`
+   <div class="out-head">${tileHTML(d,r.hook||r.title,p.name)}
+     <div class="stack" style="gap:10px">
+       <div class="row"><span class="chip"><span class="dot" style="background:${modeColor(p.mode)}"></span>${p.name}</span><span class="chip">${esc(r.format)}</span>${r.offline?'<span class="chip ex">Template, fill the [brackets]</span>':""}</div>
+       <label class="f">Title<input type="text" id="oTitle" value="${esc(r.title||r.hook)}"></label>
+       <div class="mgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))">
+         <label class="f">Date<input type="date" id="oDate" value="${nextSlot.date}"></label>
+         <label class="f">Time<input type="time" id="oTime" value="${nextSlot.time}"></label>
+       </div>
+       <div class="row"><button class="btn primary" id="oSchedule">Add to calendar</button><button class="btn" id="oDraft">Save as idea</button><button class="btn ghost" id="oAgain">Regenerate</button></div>
+       ${r.bestTime?`<p class="muted" style="font-size:13px">Timing: ${esc(r.bestTime)}</p>`:""}
+     </div></div>
+   ${Object.entries(r.captions).map(([k,v])=>`<div class="caption"><div class="ch"><span>${esc(k)}</span><span class="row" style="gap:8px"><span class="count">${String(v).length} chars</span><button class="btn small" data-copycap="${esc(k)}">Copy</button></span></div><textarea id="cap-${esc(k)}" data-cap="${esc(k)}">${esc(v)}</textarea></div>`).join("")}
+   <div class="grid2" style="gap:16px">
+     <div><div class="eyebrow" style="margin-bottom:6px">Visual plan</div><ol class="frames">${(r.visual||[]).map(v=>`<li>${esc(v)}</li>`).join("")}</ol></div>
+     <div class="stack" style="gap:10px"><div><div class="eyebrow" style="margin-bottom:6px">Hashtags</div><p style="font-size:14px">${esc((r.hashtags||[]).join(" "))}</p></div>
+     <div><div class="eyebrow" style="margin-bottom:6px">Alt text</div><p style="font-size:14px">${esc(r.altText||"")}</p></div></div>
+   </div>`;
+}
+function suggestSlot(pillarId){
+  const c=CADENCE.find(x=>x.pillar===pillarId)||CADENCE[0];
+  let d=addDays(today(),1);
+  for(let i=0;i<14;i++){ const day=addDays(d,i); if(day.getDay()===c.dow){ const k=iso(day); if(![...S.posts.values()].some(p=>p.date===k)) return {date:k,time:c.time}; } }
+  return {date:iso(d),time:c.time};
+}
+function outputToPost(status){
+  const r=S.last; const caps=r.captions;
+  const capText=Object.entries(caps).map(([k,v])=>`— ${k} —\n${v}`).join("\n\n");
+  const post={id:r.editId||newId(),title:$("#oTitle").value.trim()||r.hook,date:status==="idea"&&!$("#oDate").value?"":$("#oDate").value,time:$("#oTime").value,
+    pillar:r.pillar,format:r.format,platforms:r.plats,status,caption:capText,visual:(r.visual||[]).join("\n")+(r.altText?`\n\nAlt text: ${r.altText}`:""),createdAt:Date.now()};
+  if(r.editId){ const old=S.posts.get(r.editId); if(old) post.createdAt=old.createdAt||post.createdAt; }
+  savePost(post);
+  toast(status==="idea"?"Saved to your calendar as an idea":"Added to "+fmtDay(post.date));
+}
+
+async function ideas(){
+  $("#ideasWrap").hidden=false;
+  $("#ideas").innerHTML=`<div class="thinking"><span class="spinner"></span><span>Finding ideas that fit your pillars…</span></div>`;
+  const upcoming=[...S.posts.values()].filter(p=>p.date>=iso(addDays(today(),-21))).map(p=>p.title).slice(0,30);
+  let list=null;
+  if(sample){
+    try{
+      const res=await sample.json(`${brandBrief()}
+
+Suggest 6 specific post ideas for this week, covering at least 4 different pillars from: ${PILLARS.map(p=>`${p.id} (${p.name}: ${p.desc})`).join("; ")}.
+Mix work and personal so the feed feels like one person. Avoid repeating these recent posts: ${upcoming.join(" | ")||"none yet"}.
+Today is ${today().toDateString()}; seasonal hooks are welcome if natural.
+Return JSON: {"ideas":[{"title":"...","pillar":"pillar id","format":"one of ${FORMATS.join(", ")}","platform":"one of ${PLATS.map(p=>p.id).join(", ")}","why":"one sentence"}]}`,{modelTier:"default"});
+      list=res && res.ideas;
+    }catch(e){ if(e && e.code==="not_granted") sample=null; }
+  }
+  if(!list){
+    const bank=[["Before/after of a logo you'd redo today","process","Carousel","Instagram"],["One font pairing small businesses can steal","tips","Carousel","Instagram"],["The question you ask every new client first","lessons","Text post","LinkedIn"],["Time-lapse of a design session","desk","Reel / short video","TikTok"],["A client launch, told as their story","wins","Single image","LinkedIn"],["Something you made or did this weekend that wasn't design","life","Single image","Instagram"],["Three website mistakes you see weekly","tips","Text post","LinkedIn"],["Your desk setup, honestly","desk","Single image","Instagram"],["Rejected concept you still love","process","Carousel","Instagram"],["A place that inspires your color choices","life","Story","Instagram"]];
+    list=bank.sort(()=>Math.random()-.5).slice(0,6).map(b=>({title:b[0],pillar:b[1],format:b[2],platform:b[3],why:pillarById(b[1]).desc}));
+  }
+  $("#ideas").innerHTML=list.map((it,i)=>{ const p=pillarById(it.pillar); return `<div class="idea"><div class="row"><span class="chip"><span class="dot" style="background:${modeColor(p.mode)}"></span>${p.name}</span><span class="chip">${esc(it.platform||"")}</span></div><b>${esc(it.title)}</b><p>${esc(it.why||"")}</p><div class="row"><button class="btn small primary" data-useidea="${i}">Write this</button><button class="btn small" data-saveidea="${i}">Save idea</button></div></div>`; }).join("");
+  $("#ideas")._list=list;
+}
+
+/* ---------- schedule ---------- */
+function renderCal(){
+  const base=S.calMonth||new Date(today().getFullYear(),today().getMonth(),1); S.calMonth=base;
+  $("#calTitle").textContent=base.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  const start=weekStart(base); const t=iso(today());
+  const posts=[...S.posts.values()].filter(p=>p.date && (!S.filter || (p.platforms||[]).includes(S.filter)));
+  const byDay={}; posts.forEach(p=>(byDay[p.date]=byDay[p.date]||[]).push(p));
+  Object.values(byDay).forEach(a=>a.sort((x,y)=>(x.time||"").localeCompare(y.time||"")));
+  let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("");
+  const last=new Date(base.getFullYear(),base.getMonth()+1,0);
+  const weeks=Math.ceil(((base.getDay()+6)%7+last.getDate())/7);
+  for(let i=0;i<weeks*7;i++){
+    const day=addDays(start,i), k=iso(day), out=day.getMonth()!==base.getMonth();
+    h+=`<div class="day ${out?"off":""} ${k===t?"today":""}" data-day="${k}" role="button" tabindex="0" aria-label="${day.toDateString()}"><span class="dn">${day.getDate()}</span>${(byDay[k]||[]).map(chipHTML).join("")}</div>`;
+  }
+  $("#cal").innerHTML=h;
+  // agenda for phones
+  const monthPosts=posts.filter(p=>{const d=parseIso(p.date);return d.getMonth()===base.getMonth()&&d.getFullYear()===base.getFullYear();}).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  const groups={}; monthPosts.forEach(p=>(groups[p.date]=groups[p.date]||[]).push(p));
+  $("#agenda").innerHTML=Object.keys(groups).length?Object.entries(groups).map(([k,a])=>`<div class="ad"><h4>${fmtDay(k)}</h4>${a.map(chipHTML).join("")}</div>`).join(""):`<div class="empty">No posts this month yet. Tap "New post" or fill a week from your cadence.</div>`;
+  // meter
+  const c={pro:0,bridge:0,personal:0}; monthPosts.forEach(p=>c[pillarById(p.pillar).mode]++);
+  const n=monthPosts.length;
+  $("#mBar").innerHTML=n?["pro","bridge","personal"].map(m=>`<i style="width:${c[m]/n*100}%;background:${modeColor(m)}"></i>`).join(""):"";
+  $("#mLbl").innerHTML=`<span>Work ${c.pro}</span><span>Bridge ${c.bridge}</span><span>Personal ${c.personal}</span>`;
+  const persShare=n?(c.personal+c.bridge/2)/n:0;
+  $("#mHint").textContent=!n?"Add posts to see how work and life balance out.":persShare<.2?"Feed is leaning all-business. Add a Life or Behind the Desk post so people meet you.":persShare>.55?"Lots of personal this month. Slot in a Client Win or Design Tip to keep it bookable.":`Nice mix for ${dir().name} (target ${dir().mix}).`;
+  // status
+  const all=[...S.posts.values()].filter(p=>p.date>=iso(today())||p.status!=="posted");
+  $("#statusList").innerHTML=STATUSES.map(([k,l])=>{ const ct=all.filter(p=>p.status===k).length; return `<div class="row" style="justify-content:space-between;font-size:14px"><span>${l}</span><strong style="font-family:var(--f-mono);font-variant-numeric:tabular-nums">${ct}</strong></div>`; }).join("");
+}
+function chipHTML(p){
+  const m=pillarById(p.pillar).mode;
+  return `<button class="pc ${p.status==="posted"?"posted":""}" data-post="${p.id}" style="border-left-color:${modeColor(m)}" title="${esc(p.title)}"><span class="tm">${fmtTime(p.time)}</span><span>${p.example?"Example · ":""}${esc(p.title)}</span></button>`;
+}
+function renderCadence(){
+  $("#cadence").innerHTML=CADENCE.map(c=>{const p=pillarById(c.pillar);return `<div><b>${c.label}</b><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${modeColor(p.mode)};margin-right:6px"></span>${p.name} · ${c.fmt}<br><span class="muted">${c.plat.join(" + ")} · ${fmtTime(c.time)}</span></span></div>`;}).join("")+
+   `<div><b>Sat</b><span class="muted">Every other week: one YouTube video (a process timelapse or project walkthrough). Cut it into Shorts for Wednesday.</span></div><div><b>Sun</b><span class="muted">Rest. Batch next week's posts if you feel like it.</span></div>`;
+  $("#calFilter").innerHTML=`<option value="">All platforms</option>`+PLATS.map(p=>`<option>${p.id}</option>`).join("");
+}
+async function fillWeek(){
+  const ws=addDays(weekStart(today()),7); let added=0;
+  for(const c of CADENCE){
+    const day=addDays(ws,c.dow-1), k=iso(day);
+    if([...S.posts.values()].some(p=>p.date===k)) continue;
+    const p=pillarById(c.pillar);
+    await savePost({id:newId(),title:`${p.name} · ${c.fmt}`,date:k,time:c.time,pillar:c.pillar,format:c.fmt,platforms:c.plat,status:"idea",caption:"",visual:"",createdAt:Date.now()});
+    added++;
+  }
+  toast(added?`Added ${added} slots for the week of ${ws.toLocaleDateString(undefined,{month:"short",day:"numeric"})}`:"Next week already has posts");
+  S.calMonth=new Date(ws.getFullYear(),ws.getMonth(),1); renderCal();
+}
+
+/* ---------- post modal ---------- */
+let editing=null;
+function openPost(id, preset){
+  editing = id ? {...S.posts.get(id)} : {id:newId(),title:"",date:preset?.date||iso(addDays(today(),1)),time:"12:00",pillar:"process",format:"Carousel",platforms:["Instagram"],status:"idea",caption:"",visual:"",createdAt:Date.now(),_new:true};
+  $("#mTitle").textContent=id?"Edit post":"New post";
+  $("#mEyebrow").textContent=editing.example?"Example post · edit or delete it":"Post";
+  $("#pTitle").value=editing.title||""; $("#pDate").value=editing.date||""; $("#pTime").value=editing.time||"";
+  $("#pStatus").innerHTML=STATUSES.map(([k,l])=>`<option value="${k}" ${editing.status===k?"selected":""}>${l}</option>`).join("");
+  $("#pPillar").innerHTML=PILLARS.map(p=>`<option value="${p.id}" ${editing.pillar===p.id?"selected":""}>${p.name}</option>`).join("");
+  $("#pFormat").innerHTML=FORMATS.map(f=>`<option ${editing.format===f?"selected":""}>${f}</option>`).join("");
+  $("#pPlat").innerHTML=PLATS.map(p=>`<button type="button" data-v="${p.id}" aria-pressed="${(editing.platforms||[]).includes(p.id)}">${p.id}</button>`).join("");
+  $("#pCaption").value=editing.caption||""; $("#pVisual").value=editing.visual||"";
+  $("#pDel").hidden=!!editing._new; $("#pDelConfirm").hidden=true;
+  $("#scrim").hidden=false; setTimeout(()=>$("#pTitle").focus(),30);
+}
+function closePost(){ $("#scrim").hidden=true; editing=null; }
+function readModal(){
+  return {...editing,title:$("#pTitle").value.trim()||"Untitled post",date:$("#pDate").value,time:$("#pTime").value,status:$("#pStatus").value,pillar:$("#pPillar").value,format:$("#pFormat").value,
+    platforms:[...document.querySelectorAll("#pPlat button[aria-pressed=true]")].map(b=>b.dataset.v),caption:$("#pCaption").value,visual:$("#pVisual").value};
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-day]"); if(!t) return;
+  if(t.dataset.hex){ copy(t.dataset.hex); return; }
+  if(t.dataset.copybio){ const el=$("#bio-"+t.dataset.copybio); copy(el.value,el); return; }
+  if(t.dataset.copycap){ const el=document.getElementById("cap-"+t.dataset.copycap); copy(el.value,el); return; }
+  if(t.closest("#gPillar")){ S.gen.pillar=t.dataset.v; renderGenControls(); return; }
+  if(t.closest("#gFormat")){ S.gen.format=t.dataset.v; renderGenControls(); return; }
+  if(t.closest("#gPlat")){ const v=t.dataset.v; S.gen.plats=S.gen.plats.includes(v)?S.gen.plats.filter(x=>x!==v):[...S.gen.plats,v]; renderGenControls(); return; }
+  if(t.closest("#pPlat")){ t.setAttribute("aria-pressed", t.getAttribute("aria-pressed")!=="true"); return; }
+  if(t.id==="genBtn"){ generate(); return; }
+  if(t.id==="genStop"){ genCtl?.abort(); return; }
+  if(t.id==="oSchedule"){ if(!$("#oDate").value){ toast("Pick a date first"); return; } outputToPost(S.last.editId?(S.posts.get(S.last.editId)?.status==="posted"?"posted":"ready"):"ready"); return; }
+  if(t.id==="oDraft"){ outputToPost("idea"); return; }
+  if(t.id==="oAgain"){ generate(); return; }
+  if(t.id==="ideaBtn"){ ideas(); return; }
+  if(t.id==="ideasClose"){ $("#ideasWrap").hidden=true; return; }
+  if(t.dataset.useidea!==undefined){ const it=$("#ideas")._list[+t.dataset.useidea]; S.gen.pillar=pillarById(it.pillar).id; if(FORMATS.includes(it.format)) S.gen.format=it.format; if(it.platform && PLATS.some(p=>p.id===it.platform) && !S.gen.plats.includes(it.platform)) S.gen.plats=[it.platform,...S.gen.plats]; $("#gTopic").value=it.title+(it.why?"\n"+it.why:""); renderGenControls(); $("#gTopic").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(t.dataset.saveidea!==undefined){ const it=$("#ideas")._list[+t.dataset.saveidea]; const s=suggestSlot(pillarById(it.pillar).id); savePost({id:newId(),title:it.title,date:s.date,time:s.time,pillar:pillarById(it.pillar).id,format:FORMATS.includes(it.format)?it.format:"Single image",platforms:[it.platform||"Instagram"],status:"idea",caption:"",visual:it.why||"",createdAt:Date.now()}); toast("Idea added to "+fmtDay(s.date)); t.disabled=true; t.textContent="Saved"; return; }
+  if(t.id==="bioGen"){ genBios(t); return; }
+  if(t.id==="calPrev"){ S.calMonth=new Date(S.calMonth.getFullYear(),S.calMonth.getMonth()-1,1); renderCal(); return; }
+  if(t.id==="calNext"){ S.calMonth=new Date(S.calMonth.getFullYear(),S.calMonth.getMonth()+1,1); renderCal(); return; }
+  if(t.id==="calToday"){ S.calMonth=null; renderCal(); return; }
+  if(t.id==="fillWeek"){ fillWeek(); return; }
+  if(t.id==="addPost"){ openPost(null); return; }
+  if(t.dataset.post){ e.stopPropagation(); openPost(t.dataset.post); return; }
+  if(t.dataset.day){ openPost(null,{date:t.dataset.day}); return; }
+  if(t.id==="mClose"){ closePost(); return; }
+  if(t.id==="pSave"){ const p=readModal(); delete p._new; if(p.example && p.caption) delete p.example; savePost(p); closePost(); toast("Saved"); return; }
+  if(t.id==="pDel"){ $("#pDelConfirm").hidden=false; t.hidden=true; return; }
+  if(t.id==="pDelNo"){ $("#pDelConfirm").hidden=true; $("#pDel").hidden=false; return; }
+  if(t.id==="pDelYes"){ deletePost(editing.id); closePost(); toast("Deleted"); return; }
+  if(t.id==="pCopy"){ copy($("#pCaption").value,$("#pCaption")); return; }
+  if(t.id==="pToCreate"){ const p=readModal(); S.gen.pillar=p.pillar; S.gen.format=p.format; S.gen.plats=p.platforms.length?p.platforms:["Instagram"]; $("#gTopic").value=p.title+(p.visual?"\n"+p.visual:"");
+    if(!p._new){ delete p._new; savePost(p); } closePost(); renderGenControls(); S.pendingEdit=p._new?null:p.id; location.hash="create"; toast("Generate, then Add to calendar to update this slot"); return; }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && !$("#scrim").hidden) closePost();
+  if((e.key==="Enter"||e.key===" ") && e.target.matches("[data-day]")){ e.preventDefault(); openPost(null,{date:e.target.dataset.day}); }
+});
+$("#scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") closePost(); });
+$("#gBlend").addEventListener("input",e=>$("#gBlendTxt").textContent=e.target.value+"% personal");
+$("#calFilter").addEventListener("change",e=>{S.filter=e.target.value;renderCal();});
+for(const [id,key] of [["#bTagBrand","tagBrand"],["#bTagPro","tagPro"],["#bTagPers","tagPers"]])
+  $(id).addEventListener("input",e=>{ S.brand[key]=e.target.value; saveBrand(); });
+document.addEventListener("input",e=>{
+  if(e.target.dataset.bio){ const k=e.target.dataset.bio, pl=PLATS.find(p=>p.id===k); S.brand.bios={...(S.brand.bios||{}),[k]:e.target.value};
+    const c=document.querySelector(`.count[data-for="${k}"]`); c.textContent=`${e.target.value.length}/${pl.bio}`; c.classList.toggle("over",e.target.value.length>pl.bio); saveBrand(); }
+  if(e.target.dataset.cap && S.last){ S.last.captions[e.target.dataset.cap]=e.target.value; }
+});
+async function genBios(btn){
+  if(!sample){ toast("Bios are filled from your direction's core line. Edit them freely."); S.brand.bios={}; renderBios(); saveBrand(); return; }
+  btn.disabled=true; btn.textContent="Writing…";
+  try{
+    const res=await sample.json(`${brandBrief()}
+Write profile bios for each platform. Same core idea everywhere so the brand feels consistent, blending professional (what Trey does, who he helps) with a human touch. Respect character limits strictly: ${PLATS.map(p=>`${p.id} ${p.bioLabel} max ${p.bio}`).join(", ")}. No made-up stats.
+Return JSON: {${PLATS.map(p=>`"${p.id}":"..."`).join(",")}}`,{modelTier:"default"});
+    S.brand.bios={...res}; renderBios(); saveBrand(); toast("Bios updated");
+  }catch(e){ toast(e&&e.code==="not_granted"?"Claude access was declined":"Couldn't write bios right now"); }
+  btn.disabled=false; btn.textContent="Write bios with Claude";
+}
+
+/* ---------- render all ---------- */
+function renderAll(){ renderChrome(); renderCal(); }
+
+/* ---------- boot ---------- */
+function setSync(on,txt){ $("#syncDot").classList.toggle("on",on); $("#syncTxt").textContent=txt; }
+function boot(){
+  renderDirs(); renderKit(); renderGenControls(); renderCadence(); renderAll(); route();
+  $("#genNote").textContent="Connecting to Claude…";
+  const use = window.claude && window.claude.use ? window.claude.use.bind(window.claude) : null;
+  if(!use){ useLocal=true; localLoad(); renderDirs(); renderKit(); renderAll(); setSync(false,"Saved in this browser"); $("#genNote").textContent="Captions come from built-in templates here. Fill in the [brackets]."; return; }
+  use("sample").then(s=>{ sample=s; $("#genNote").textContent=s?"Writes with Claude using your brand voice. The first time, Claude asks you to allow it.":"Using built-in templates. Fill in the [brackets]."; });
+  use("db").then(d=>{
+    db=d;
+    if(!db){ useLocal=true; localLoad(); renderDirs(); renderKit(); renderAll(); setSync(false,"Saved in this browser only"); return; }
+    setSync(true,"Synced");
+    db.doc("studio/brand").onSnapshot(snap=>{
+      if(snap.exists){ S.brand={...DEFAULT_BRAND,...snap.data()}; S.brand.bios={...(snap.data().bios||{})};
+        const active=document.activeElement; const typing=active && (active.matches("#v-brand input, #v-brand textarea"));
+        renderDirs(); if(!typing) renderKit(); renderChrome(); if(S.last) renderOutput(); }
+    },()=>setSync(false,"Sync paused"));
+    db.collection("posts").onSnapshot(snap=>{
+      const m=new Map(); snap.docs.forEach(doc=>m.set(doc.id,{id:doc.id,...doc.data()})); S.posts=m; renderAll();
+    },()=>setSync(false,"Sync paused"));
+  });
+}
+// When a calendar slot is sent to Create, adding it back updates that slot instead of creating a new one
+const origGenerate=generate;
+generate = async function(){ await origGenerate(); if(S.last && S.pendingEdit){ S.last.editId=S.pendingEdit; } };
+document.addEventListener("click",e=>{ if(e.target.closest("#oSchedule,#oDraft")) S.pendingEdit=null; },true);
+boot();
+})();
+</script>
+
+</body></html>
