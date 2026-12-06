@@ -2,7 +2,14 @@ export const metadata = {
   metadataBase: new URL('https://treynguyen.com'),
   title: 'Trey Nguyen Design',
   description: 'Trey Nguyen is a product designer based in Texas. Selected work, resume and contact.',
-  icons: { icon: '/assets/tnd-favicon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '48x48' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/manifest.webmanifest',
   openGraph: { title: 'Trey Nguyen Design', description: 'Product designer based in Texas.', url: 'https://treynguyen.com', type: 'website' },
 };
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
